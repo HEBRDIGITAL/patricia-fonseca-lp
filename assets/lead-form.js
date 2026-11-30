@@ -392,6 +392,15 @@
       traffic_campaign: payload.utm_campaign,
     });
 
+    // Meta pelo navegador (pixel 1799944111187361, carregado pelo GTM). Mesmo event_id do
+    // Apps Script, para o Meta juntar navegador + servidor. Só valor e moeda, nada do formulário.
+    if (!lead.repeat && typeof window.fbq === "function") {
+      try {
+        window.fbq("track", "Lead", { value: score, currency: "BRL" }, { eventID: lead.id });
+        if (tier.code === "A") window.fbq("trackCustom", "LeadQuente", { value: score, currency: "BRL" }, { eventID: lead.id + "-quente" });
+      } catch (err) {}
+    }
+
     box.querySelector('[data-lf-view="form"]').hidden = true;
     var ok = box.querySelector('[data-lf-view="sucesso"]');
     ok.hidden = false;

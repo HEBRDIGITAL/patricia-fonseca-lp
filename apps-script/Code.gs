@@ -44,12 +44,15 @@ const SAME_PHONE_HOURS = 24;
 const CAPI_COL = col_("capi");
 
 const META = {
-  pixelId: "1072980228810241", // o mesmo pixel do GTM-PL8PRZ6K
+  // "Pixel - Principal", o mesmo que o GTM-PL8PRZ6K carrega no site. Sem eventos bloqueados.
+  // (O 1072980228810241 "Pixel Tintim" tem Lead e Contact bloqueados e não recebe nada do site.)
+  pixelId: "1799944111187361",
   apiVersion: "v23.0",
-  // O pixel é de saúde e tem "Lead" e "Contact" bloqueados (restrictedEventNames).
-  // Por isso o evento é personalizado. Para otimizar campanha, crie uma conversão
-  // personalizada a partir dele no Gerenciador de Eventos.
-  eventName: "SolicitacaoAvaliacao",
+  // Lead para todo envio. LeadQuente só para a faixa A (score 85+).
+  // Mesmo event_id do navegador (assets/lead-form.js): o Meta junta os dois.
+  eventName: "Lead",
+  hotEvent: "LeadQuente",
+  hotTier: "A",
   currency: "BRL",
   // Só manda ao Meta quem veio do Meta. Troque por /.*/ para mandar todos.
   metaSource: /^(facebook|facebook_instagram|fb|ig|instagram|meta)$/i,
@@ -75,7 +78,7 @@ function doPost(e) {
   // Fora da trava: a chamada ao Meta não segura os outros envios.
   const status = sendToMeta_(data);
   if (status) leadsSheet_().getRange(row, CAPI_COL).setValue(status);
-  return json_({ ok: true });
+  return json_({ ok: true, capi: status });
 }
 
 // ---------------------------------------------------------------------------
@@ -91,7 +94,7 @@ function sendToMeta_(data) {
   if (!token) return "";
   if (!META.metaSource.test(String(data.utm_source || "").trim()) && !data.fbclid) return "não enviado (origem não é Meta)";
   try {
-    const body = { data: [buildMetaEvent_(data)] };
+    const body = { data: buildMetaEvents_(data) };
     const testCode = props.getProperty("META_TEST_EVENT_CODE");
     if (testCode) body.test_event_code = testCode;
     const res = UrlFetchApp.fetch(
@@ -99,7 +102,7 @@ function sendToMeta_(data) {
       { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true }
     );
     const code = res.getResponseCode();
-    if (code === 200) return "ok " + META.eventName + (testCode ? " (teste)" : "");
+    if (code === 200) return "ok " + body.data.map((ev) => ev.event_name).join("+") + (testCode ? " (teste)" : "");
     let message = res.getContentText();
     try { message = JSON.parse(message).error.message; } catch (ignore) {}
     return "erro " + code + ": " + String(message).slice(0, 200);
@@ -108,7 +111,7 @@ function sendToMeta_(data) {
   }
 }
 
-function buildMetaEvent_(data) {
+function buildMetaEvents_(data) {
   const phone = String(data.telefone || "").replace(/\D/g, "");
   const email = String(data.email || "").trim().toLowerCase();
   const firstName = String(data.nome || "").trim().split(/\s+/)[0]
@@ -127,9 +130,7 @@ function buildMetaEvent_(data) {
   let time = Number(data.event_time) || now;
   if (time > now || now - time > 6 * 86400) time = now;
 
-  return {
-    event_name: META.eventName,
-    event_id: String(data.lead_id || ""),
+  const base = {
     event_time: time,
     action_source: "website",
     // Sem a query string: a URL de entrada pode ter UTMs com texto do anúncio.
@@ -137,6 +138,12 @@ function buildMetaEvent_(data) {
     user_data: userData,
     custom_data: { value: Number(data.lead_score) || 0, currency: META.currency },
   };
+  const id = String(data.lead_id || "");
+  const events = [Object.assign({ event_name: META.eventName, event_id: id }, base)];
+  if (String(data.faixa || "").charAt(0) === META.hotTier) {
+    events.push(Object.assign({ event_name: META.hotEvent, event_id: id + "-quente" }, base));
+  }
+  return events;
 }
 
 function sha256_(text) {
@@ -155,6 +162,7 @@ function testarCapi() {
     email: "teste@exemplo.com",
     telefone: "+5569900000000",
     lead_score: 100,
+    faixa: "A · Quente",
     event_source_url: "https://lp.patriciafonsecaclinic.com/",
     user_agent: "Mozilla/5.0 (teste Apps Script)",
   });
