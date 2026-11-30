@@ -10,8 +10,8 @@
  *    NÃO crie implantação nova: a URL /exec mudaria e o site pararia de gravar.
  * 4. Abra a URL /exec no navegador: deve aparecer {"ok":true,"service":"patricia-leads"}.
  *
- * Sem API de Conversões de propósito: o docx pede para não mandar dados do formulário
- * nem termos de saúde ao Meta, e pixel de saúde costuma ter o Lead bloqueado.
+ * API de Conversões do Meta (opcional): ver sendToMeta_() mais abaixo.
+ * Sem a propriedade META_CAPI_TOKEN, o script só grava na planilha.
  */
 
 const SHEET_LEADS = "Leads";
@@ -30,6 +30,8 @@ const HEADERS = [
   "ga_cid", "ga_sid", "fbp", "fbc",
   // "sim · data e hora" do aceite do checkbox (LGPD)
   "consentimento",
+  // Resultado do envio à API de Conversões do Meta (preenchido pelo script)
+  "capi",
 ];
 const col_ = (key) => HEADERS.indexOf(key) + 1;
 const LEAD_ID_COL = col_("lead_id");
@@ -39,22 +41,124 @@ const DATE_COL = col_("data_hora");
 const TEXT_COLS = ["ga_cid", "ga_sid", "fbp", "fbc"];
 // Mesmo telefone em menos de 24 h (outro aparelho, outro navegador): não grava de novo.
 const SAME_PHONE_HOURS = 24;
+const CAPI_COL = col_("capi");
+
+const META = {
+  pixelId: "1072980228810241", // o mesmo pixel do GTM-PL8PRZ6K
+  apiVersion: "v23.0",
+  // O pixel é de saúde e tem "Lead" e "Contact" bloqueados (restrictedEventNames).
+  // Por isso o evento é personalizado. Para otimizar campanha, crie uma conversão
+  // personalizada a partir dele no Gerenciador de Eventos.
+  eventName: "SolicitacaoAvaliacao",
+  currency: "BRL",
+  // Só manda ao Meta quem veio do Meta. Troque por /.*/ para mandar todos.
+  metaSource: /^(facebook|facebook_instagram|fb|ig|instagram|meta)$/i,
+};
 
 function doPost(e) {
+  let data, row;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const data = JSON.parse(e.postData.contents);
+    data = JSON.parse(e.postData.contents);
     const sheet = leadsSheet_();
     if (isDuplicate_(sheet, data.lead_id)) return json_({ ok: true, duplicate: true });
     if (isRecentPhone_(sheet, data.telefone)) return json_({ ok: true, duplicate: "phone" });
     sheet.appendRow(HEADERS.map((key) => (TEXT_COLS.indexOf(key) >= 0 ? asText_(data[key]) : clean_(data[key]))));
-    return json_({ ok: true });
+    row = sheet.getLastRow();
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
   }
+
+  // Fora da trava: a chamada ao Meta não segura os outros envios.
+  const status = sendToMeta_(data);
+  if (status) leadsSheet_().getRange(row, CAPI_COL).setValue(status);
+  return json_({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
+// API de Conversões do Meta
+// Token: Configurações do projeto > Propriedades do script > META_CAPI_TOKEN.
+// Teste: META_TEST_EVENT_CODE (ex.: TEST12345) e rodar testarCapi(). Apague depois.
+// Vai só: e-mail, telefone e primeiro nome com hash SHA-256, país, fbp/fbc,
+// navegador e o score como valor. Sem profissão e sem termos de saúde.
+// ---------------------------------------------------------------------------
+function sendToMeta_(data) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("META_CAPI_TOKEN");
+  if (!token) return "";
+  if (!META.metaSource.test(String(data.utm_source || "").trim()) && !data.fbclid) return "não enviado (origem não é Meta)";
+  try {
+    const body = { data: [buildMetaEvent_(data)] };
+    const testCode = props.getProperty("META_TEST_EVENT_CODE");
+    if (testCode) body.test_event_code = testCode;
+    const res = UrlFetchApp.fetch(
+      "https://graph.facebook.com/" + META.apiVersion + "/" + META.pixelId + "/events?access_token=" + encodeURIComponent(token),
+      { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true }
+    );
+    const code = res.getResponseCode();
+    if (code === 200) return "ok " + META.eventName + (testCode ? " (teste)" : "");
+    let message = res.getContentText();
+    try { message = JSON.parse(message).error.message; } catch (ignore) {}
+    return "erro " + code + ": " + String(message).slice(0, 200);
+  } catch (err) {
+    return "erro: " + String(err).slice(0, 200);
+  }
+}
+
+function buildMetaEvent_(data) {
+  const phone = String(data.telefone || "").replace(/\D/g, "");
+  const email = String(data.email || "").trim().toLowerCase();
+  const firstName = String(data.nome || "").trim().split(/\s+/)[0]
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+
+  const userData = { country: [sha256_("br")] };
+  if (email) userData.em = [sha256_(email)];
+  if (phone) { userData.ph = [sha256_(phone)]; userData.external_id = [sha256_(phone)]; }
+  if (firstName) userData.fn = [sha256_(firstName)];
+  if (data.fbp) userData.fbp = String(data.fbp);
+  if (data.fbc) userData.fbc = String(data.fbc);
+  if (data.user_agent) userData.client_user_agent = String(data.user_agent);
+
+  // event_time precisa estar nos últimos 7 dias e não pode estar no futuro.
+  const now = Math.floor(Date.now() / 1000);
+  let time = Number(data.event_time) || now;
+  if (time > now || now - time > 6 * 86400) time = now;
+
+  return {
+    event_name: META.eventName,
+    event_id: String(data.lead_id || ""),
+    event_time: time,
+    action_source: "website",
+    // Sem a query string: a URL de entrada pode ter UTMs com texto do anúncio.
+    event_source_url: String(data.event_source_url || "").split("?")[0],
+    user_data: userData,
+    custom_data: { value: Number(data.lead_score) || 0, currency: META.currency },
+  };
+}
+
+function sha256_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8)
+    .map((b) => ("0" + (b & 0xff).toString(16)).slice(-2))
+    .join("");
+}
+
+// Envia um evento de teste. Use com META_TEST_EVENT_CODE definido e confira em
+// Gerenciador de Eventos > Testar eventos. O resultado aparece no registro de execução.
+function testarCapi() {
+  const status = sendToMeta_({
+    lead_id: "teste-" + Date.now(),
+    utm_source: "facebook",
+    nome: "Teste",
+    email: "teste@exemplo.com",
+    telefone: "+5569900000000",
+    lead_score: 100,
+    event_source_url: "https://lp.patriciafonsecaclinic.com/",
+    user_agent: "Mozilla/5.0 (teste Apps Script)",
+  });
+  Logger.log(status || "META_CAPI_TOKEN não definido nas Propriedades do script.");
 }
 
 function doGet() {
