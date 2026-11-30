@@ -17,8 +17,10 @@
     // URL /exec do App da Web do Apps Script. Vazio = não grava (o formulário funciona).
     endpoint: "https://script.google.com/macros/s/AKfycbyAiYAtIbM3pevTIS8xSttqvtc0xQ_1Y0I95ZhKvnmuQVHq21FQbhl1BKcMnhyC45T5Dg/exec",
     formId: "lead_avaliacao_empresarios",
-    // ID de métricas do GA4, se houver. Vazio = lê o primeiro cookie _ga_* que achar.
-    ga4: "",
+    // ID de métricas do GA4 (tag "GA4 - Pixel" do GTM-PL8PRZ6K).
+    ga4: "G-9HP7CJ4DWY",
+    // Conversão do Google Ads (a mesma da tag "GADs - Lead" do GTM).
+    adsConversion: "AW-18153721269/OyoUCKv3gOkcELWbr9BD",
     // true = não grava na planilha. Ative com ?leadtest=1 na URL.
     dryRun: /[?&]leadtest=1\b/.test(location.search),
   };
@@ -453,6 +455,19 @@
       try {
         window.fbq("track", "Lead", { value: score, currency: "BRL" }, { eventID: lead.id });
         if (tier.code === "A") window.fbq("trackCustom", "LeadQuente", { value: score, currency: "BRL" }, { eventID: lead.id + "-quente" });
+      } catch (err) {}
+    }
+
+    // Google Ads e GA4 pela tag do Google que o GTM já carrega (comandos gtag no dataLayer).
+    // O GTM está só com acesso de leitura, e as tags "GADs - Lead"/"Meta - Lead" de lá disparam
+    // no clique do Tintim, que o pop-up intercepta: por isso não duplicam.
+    // ATENÇÃO: se criar no GTM tags para o generate_lead, apague este bloco, senão conta em dobro.
+    // Sem duplicar: só lead novo (mesmo telefone em 24 h não entra) e transaction_id = lead_id.
+    if (!lead.repeat) {
+      var gtag = function () { window.dataLayer.push(arguments); };
+      try {
+        gtag("event", "conversion", { send_to: CONFIG.adsConversion, value: score, currency: "BRL", transaction_id: lead.id });
+        gtag("event", "generate_lead", { send_to: CONFIG.ga4, value: score, currency: "BRL", lead_tier: tier.code, lead_id: lead.id, form_id: CONFIG.formId });
       } catch (err) {}
     }
 
