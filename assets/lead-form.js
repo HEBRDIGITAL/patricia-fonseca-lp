@@ -3,9 +3,9 @@
  * Mesma base da Côrte, do Dr. Thiago e do Souls: score pela profissão, origem de
  * primeiro e último toque, envio à planilha (Apps Script) e eventos no dataLayer.
  *
- * Diferenças: o formulário fica na página (seção #avaliacao), não abre antes do
- * WhatsApp, e termina numa mensagem de sucesso. O evento generate_lead NÃO leva
- * dados do formulário nem termos de saúde (pixel de saúde no Meta).
+ * Todo botão de avaliação e todo link de WhatsApp abre o formulário em pop-up. Depois
+ * do envio, segue para o link original do Tintim com UTMs, click IDs e IDs do GA4.
+ * O generate_lead NÃO leva dados do formulário nem termos de saúde.
  */
 (function () {
   "use strict";
@@ -203,10 +203,49 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Formulário
+  // Links de WhatsApp (mesma lógica do Souls)
   // ---------------------------------------------------------------------------
+  function isTintim(href) { return /tintim\.link|s\.tintim\.app/.test(href); }
+  function isWhatsapp(href) { return isTintim(href) || /^https?:\/\/(wa\.me|(api|web|chat)\.whatsapp\.com)\//.test(href); }
+
+  // Como o pixel do Tintim faria: acrescenta os parâmetros dos cookies tt_*, as UTMs e
+  // click IDs da entrada (último toque) e os IDs do GA4.
+  function whatsappUrl(href, touch) {
+    if (!isTintim(href)) return href;
+    var url = new URL(href, location.href), landing = null;
+    try { if (touch && touch.landing_page) landing = new URL(touch.landing_page).searchParams; } catch (e) {}
+    document.cookie.split("; ").forEach(function (cookie) {
+      var parts = cookie.split("="), full = parts.shift();
+      if (!full || full.indexOf("tt_") !== 0) return;
+      var name = full.slice(3);
+      if (!url.searchParams.has(name)) { try { url.searchParams.append(name, decodeURIComponent(parts.join("="))); } catch (e) {} }
+    });
+    UTM_KEYS.concat(["fbclid", "gclid", "gbraid", "wbraid"]).forEach(function (k) {
+      var v = landing && landing.get(k);
+      if (v && !url.searchParams.has(k)) url.searchParams.set(k, v.slice(0, 500));
+    });
+    var ga = gaIds();
+    Object.keys(ga).forEach(function (k) { url.searchParams.set(k, ga[k]); });
+    return url.toString();
+  }
+
+  // Chama `done` quando o GTM terminar as tags, ou no timeout.
+  function pushEventThen(event, data, done, timeout) {
+    timeout = timeout || 1500;
+    var called = false;
+    function finish() { if (!called) { called = true; done(); } }
+    data.eventCallback = finish;
+    data.eventTimeout = timeout;
+    pushEvent(event, data);
+    setTimeout(finish, timeout + 200);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Formulário em pop-up
+  // ---------------------------------------------------------------------------
+  var modal = document.getElementById("lead-modal");
   var box = document.getElementById("lead-form");
-  if (!box) return;
+  if (!modal || !box) return;
   var form = box.querySelector("form");
   var FIELDS = ["nome", "email", "telefone", "profissao", "consentimento"];
   var MSG = {
@@ -216,7 +255,10 @@
     profissao: "Selecione uma opção",
     consentimento: "Marque a autorização para continuar",
   };
-  var state = { cta: "direto", started: false, sent: false };
+  var MIN_SUCCESS_MS = 1400;
+  var DEFAULT_HREF = "https://tintim.link/whatsapp/28d10abf-f2eb-492a-a269-e93fea85da71/7cfc80e4-c8d8-4b86-af35-7f62557ce5de";
+  var state = { cta: "", href: DEFAULT_HREF, view: "form", started: false, destination: "" };
+  var lastFocus = null;
 
   var select = form.elements.profissao;
   PROFESSIONS.forEach(function (p) {
@@ -274,32 +316,65 @@
     if (name && name !== "consentimento" && e.target.value) setError(name, validate(name));
   });
 
-  // Botões "Solicitar minha avaliação": rolam até o formulário e focam o 1º campo vazio.
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a[data-form-cta]") : null;
-    if (!a) return;
-    e.preventDefault();
-    state.cta = a.getAttribute("data-form-cta");
-    pushEvent("lead_form_open", { cta_section: state.cta, page_variant: location.pathname, headline: window.LP_HEADLINE || "a" });
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    if (state.sent) return;
-    setTimeout(function () {
-      var first = FIELDS.map(el).filter(function (x) { return x.type === "checkbox" ? !x.checked : !x.value; })[0];
-      (first || el("nome")).focus({ preventScroll: true });
-    }, reduce ? 0 : 550);
-  });
+  function showView(view) {
+    state.view = view;
+    box.querySelector('[data-lf-view="form"]').hidden = view !== "form";
+    box.querySelector('[data-lf-view="sucesso"]').hidden = view !== "sucesso";
+  }
 
-  // Saiu da página com o formulário começado e não enviado.
-  window.addEventListener("pagehide", function () {
-    if (state.started && !state.sent) {
+  function open(link) {
+    state.cta = link.getAttribute("data-form-cta") || (link.closest("section[id], footer, header") || {}).id || "whatsapp";
+    state.href = isWhatsapp(link.href) ? link.href : DEFAULT_HREF;
+    lastFocus = document.activeElement;
+    showView("form");
+    FIELDS.forEach(function (f) { setError(f, ""); });
+    modal.hidden = false;
+    document.documentElement.classList.add("lf-trava");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        modal.classList.add("aberto");
+        var first = FIELDS.map(el).filter(function (x) { return x.type === "checkbox" ? !x.checked : !x.value; })[0];
+        (first || el("nome")).focus({ preventScroll: true });
+      });
+    });
+    pushEvent("lead_form_open", { cta_section: state.cta, page_variant: location.pathname, headline: window.LP_HEADLINE || "a" });
+  }
+
+  function close() {
+    if (modal.hidden) return;
+    if (state.view === "form") {
       pushEvent("lead_form_abandon", { cta_section: state.cta, page_variant: location.pathname, fields_filled: filledCount() });
     }
+    modal.classList.remove("aberto");
+    document.documentElement.classList.remove("lf-trava");
+    setTimeout(function () {
+      modal.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }, 400);
+  }
+
+  Array.prototype.forEach.call(modal.querySelectorAll("[data-lf-close]"), function (b) { b.addEventListener("click", close); });
+  box.querySelector(".lf__fallback").addEventListener("click", function () { go(state.destination); });
+  modal.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab") return;
+    var items = Array.prototype.filter.call(box.querySelectorAll("a[href], button, input, select"), function (x) {
+      return x.tabIndex !== -1 && x.offsetParent !== null;
+    });
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+
+  function go(url) {
+    if (!url) return;
+    if (CONFIG.dryRun) { window.__pfLeadTest = window.__pfLeadTest || []; window.__pfLeadTest.push({ redirect: url }); return; }
+    window.location.href = url;
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (state.sent) return;
+    if (state.view !== "form") return;
     var invalid = FIELDS.filter(function (f) { var m = validate(f); setError(f, m); return !!m; });
     if (invalid.length) {
       pushEvent("lead_form_error", { cta_section: state.cta, page_variant: location.pathname, error_fields: invalid.join(",") });
@@ -321,18 +396,19 @@
     var meta = metaIds(last);
     var lead = leadIdFor(telefone);
     var headline = window.LP_HEADLINE || "a";
+    var destination = whatsappUrl(state.href, last);
 
-    // Nomes de campo iguais aos do Apps Script do Souls/Côrte/Thiago.
+    // Nomes de campo iguais aos do Apps Script (apps-script/Code.gs).
     var payload = {
       data_hora: nowSaoPaulo(),
       nome: nome,
       email: email,
       telefone: telefone,
       profissao: profession.label,
-      profissao_outra: "",
       lead_score: score,
       faixa: tier.code + " · " + tier.name,
       pagina: location.pathname + (headline !== "a" ? " (headline " + headline + ")" : ""),
+      headline: headline,
       botao: state.cta,
       // último toque
       utm_source: last.utm_source || "",
@@ -356,28 +432,38 @@
       landing_page: last.landing_page || location.href,
       referrer: last.referrer || "",
       dispositivo: window.matchMedia("(max-width: 1023px)").matches ? "mobile" : "desktop",
-      destino: "",
       lead_id: lead.id,
       ga_cid: ga.ga_cid || "",
       ga_sid: ga.ga_sid || "",
-      cookies: "",
-      consentimento: "sim · " + nowSaoPaulo(),
-      headline: headline,
-      // Só para a API de Conversões, se for ligada no Apps Script.
-      pais: "br",
       fbp: meta.fbp || "",
       fbc: meta.fbc || "",
+      consentimento: "sim · " + nowSaoPaulo(),
+      // Só para a API de Conversões (Apps Script).
       user_agent: navigator.userAgent.slice(0, 400),
       event_source_url: location.href.slice(0, 500),
       event_time: Math.floor(Date.now() / 1000),
     };
 
-    state.sent = true;
     sendToSheet(payload);
     if (CONFIG.dryRun) { window.__pfLeadTest = window.__pfLeadTest || []; window.__pfLeadTest.push({ payload: payload }); }
 
+    // Meta pelo navegador (pixel 1799944111187361, carregado pelo GTM). Mesmo event_id do
+    // Apps Script, para o Meta juntar navegador + servidor. Só valor e moeda, nada do formulário.
+    if (!lead.repeat && typeof window.fbq === "function") {
+      try {
+        window.fbq("track", "Lead", { value: score, currency: "BRL" }, { eventID: lead.id });
+        if (tier.code === "A") window.fbq("trackCustom", "LeadQuente", { value: score, currency: "BRL" }, { eventID: lead.id + "-quente" });
+      } catch (err) {}
+    }
+
+    state.destination = destination;
+    box.querySelector("[data-lf-nome]").textContent = nome.split(" ")[0];
+    showView("sucesso");
+    box.querySelector('[data-lf-view="sucesso"]').focus({ preventScroll: true });
+
     // Sem nome, e-mail, telefone, profissão nem termos de saúde: só IDs e score.
-    pushEvent("generate_lead", {
+    var startedAt = Date.now();
+    pushEventThen("generate_lead", {
       cta_section: state.cta,
       page_variant: location.pathname,
       headline: headline,
@@ -390,23 +476,41 @@
       traffic_source: payload.utm_source,
       traffic_medium: payload.utm_medium,
       traffic_campaign: payload.utm_campaign,
+    }, function () {
+      var wait = Math.max(0, MIN_SUCCESS_MS - (Date.now() - startedAt));
+      setTimeout(function () {
+        pushEvent("lead_whatsapp_redirect", { cta_section: state.cta, page_variant: location.pathname, lead_id: lead.id });
+        go(destination);
+      }, wait);
     });
+  });
 
-    // Meta pelo navegador (pixel 1799944111187361, carregado pelo GTM). Mesmo event_id do
-    // Apps Script, para o Meta juntar navegador + servidor. Só valor e moeda, nada do formulário.
-    if (!lead.repeat && typeof window.fbq === "function") {
-      try {
-        window.fbq("track", "Lead", { value: score, currency: "BRL" }, { eventID: lead.id });
-        if (tier.code === "A") window.fbq("trackCustom", "LeadQuente", { value: score, currency: "BRL" }, { eventID: lead.id + "-quente" });
-      } catch (err) {}
+  // Fase de captura na janela: roda antes do pixel do Tintim e do clique do GTM, então
+  // todo botão de avaliação ou de WhatsApp abre o pop-up em vez de sair da página.
+  window.addEventListener("click", function (e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!link || link.closest("#lead-modal")) return;
+    if (!link.hasAttribute("data-form-cta") && !isWhatsapp(link.href)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    open(link);
+  }, true);
+
+  // Voltar do WhatsApp pelo "voltar" do navegador não pode deixar o pop-up preso no sucesso.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) {
+      modal.classList.remove("aberto");
+      modal.hidden = true;
+      document.documentElement.classList.remove("lf-trava");
+      showView("form");
     }
-
-    box.querySelector('[data-lf-view="form"]').hidden = true;
-    var ok = box.querySelector('[data-lf-view="sucesso"]');
-    ok.hidden = false;
-    ok.focus({ preventScroll: true });
   });
 
   captureAttribution();
-  window.PF_LEAD = { tierOf: tierOf, professions: PROFESSIONS };
+  window.PF_LEAD = {
+    open: function (cta) { var a = document.createElement("a"); a.href = DEFAULT_HREF; a.setAttribute("data-form-cta", cta || "manual"); open(a); },
+    tierOf: tierOf,
+    professions: PROFESSIONS,
+  };
 })();
