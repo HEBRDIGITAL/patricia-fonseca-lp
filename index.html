@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dra. Patrícia Fonseca — Psiquiatria e Medicina Integrativa em Porto Velho</title>
-<meta name="description" content="Médica psiquiatra com atuação em Medicina Integrativa em Porto Velho. Cuidado individualizado para ansiedade, depressão, menopausa, obesidade e neuromodulação. CRM-RO 7194.">
+<title>Dra. Patrícia Fonseca — Saúde mental para empresários</title>
+<meta name="description" content="Avaliação individualizada e integrativa da saúde mental para donos e sócios de empresas. Dra. Patrícia Fonseca, CRM-RO 7194, Porto Velho.">
 <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/27c391_2db45842315b4230b766ff1f59eca292~mv2.png">
 <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/27c391_2db45842315b4230b766ff1f59eca292~mv2.png/v1/fill/w_180,h_180,al_c,q_90,enc_auto/icone.png">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.patriciafonsecaclinic.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dra. Patrícia Fonseca — Psiquiatria e Medicina Integrativa">
-<meta property="og:description" content="Saúde mental integrativa em Porto Velho. Uma escuta atenta antes de qualquer conduta.">
+<meta property="og:title" content="Sua empresa tem gestão. E a sua saúde mental?">
+<meta property="og:description" content="Avaliação individualizada da saúde mental para donos e sócios de empresas. Dra. Patrícia Fonseca, CRM-RO 7194.">
 <meta property="og:url" content="https://lp.patriciafonsecaclinic.com/">
 <meta property="og:image" content="https://static.wixstatic.com/media/12d538_de6619ce6cb647a09ec7e8020a65f2fb~mv2.jpg/v1/fill/w_980,h_822,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/dra-patricia-fonseca.jpg">
 
 <!-- ============================================================
      TAGS — GTM + Tintim carregam nativamente (site próprio na Vercel).
      Meta Pixel 1072980228810241 entra via GTM.
+     O formulário empurra generate_lead no dataLayer SEM dados pessoais
+     nem termos de saúde (regra do pixel para saúde).
      ============================================================ -->
 <!-- Google Tag Manager -->
 <script>
@@ -61,6 +63,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --rosa:#C3A49B;
   --branco:#FBFCFB;
   --linha:rgba(21,30,28,.12);
+  --erro:#A3452F;
 
   --serif:"Newsreader", Georgia, serif;
   --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -74,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (min-width:900px){ :root{ --pad:40px; --sec-y:120px; } }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:80px}
 body{
   margin:0; background:var(--branco); color:var(--ink);
   font-family:var(--sans); font-size:16.5px; line-height:1.65;
@@ -93,7 +96,6 @@ h1,h2,h3{font-family:var(--serif); font-weight:300; letter-spacing:-.015em; line
 h1{font-size:clamp(2.35rem, 8.5vw, 4.4rem)}
 h2{font-size:clamp(1.85rem, 5.6vw, 3rem); line-height:1.16}
 h3{font-size:clamp(1.15rem, 3.4vw, 1.4rem); line-height:1.25; font-weight:400}
-em.dest{font-style:italic; color:var(--verde)}
 p{margin:0 0 1.05em}
 .lead{font-size:clamp(1.02rem,2.6vw,1.16rem); color:rgba(21,30,28,.78)}
 .eyebrow{
@@ -101,44 +103,41 @@ p{margin:0 0 1.05em}
   letter-spacing:.22em; text-transform:uppercase; color:var(--sage);
   margin:0 0 18px; display:block;
 }
-.muted{color:rgba(21,30,28,.62)}
 
 /* ===================== BOTÕES ===================== */
 .btn{
   display:inline-flex; align-items:center; gap:10px; justify-content:center;
   font-family:var(--sans); font-size:.92rem; font-weight:500; letter-spacing:.02em;
-  padding:17px 30px; border-radius:100px; text-decoration:none;
+  padding:17px 30px; border-radius:100px; text-decoration:none; cursor:pointer;
   background:var(--verde); color:#fff; border:1px solid var(--verde);
   transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
   box-shadow:0 6px 20px rgba(46,75,69,.18);
 }
 .btn:hover{background:var(--verde-claro); transform:translateY(-2px); box-shadow:0 10px 28px rgba(46,75,69,.26)}
 .btn:active{transform:translateY(0)}
-.btn--ghost{background:transparent; color:var(--verde); box-shadow:none; border-color:rgba(46,75,69,.35)}
-.btn--ghost:hover{background:rgba(46,75,69,.06); box-shadow:none}
 .btn--claro{background:#fff; color:var(--verde); border-color:#fff}
 .btn--claro:hover{background:#fff; color:var(--verde-claro)}
 .btn svg{width:17px;height:17px;flex:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--rosa); outline-offset:3px; border-radius:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--rosa); outline-offset:3px; border-radius:6px}
 
 /* ===================== HEADER ===================== */
 .hdr{
   position:fixed; top:0; left:0; right:0; z-index:900;
   padding:16px 0; transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
 }
-.hdr.solid{background:rgba(251,252,251,.92); backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--linha); padding:11px 0}
+.hdr.solid{background:rgba(251,252,251,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--linha); padding:11px 0}
 .hdr .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
 .marca{font-family:var(--serif); font-size:1.02rem; letter-spacing:.01em; color:#fff; text-decoration:none; line-height:1.15; transition:color .3s}
 .marca small{display:block; font-family:var(--sans); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; opacity:.72; margin-top:3px}
 .hdr.solid .marca{color:var(--ink)}
 .nav{display:none; gap:30px}
-@media (min-width:960px){ .nav{display:flex} }
-.nav a{font-size:.85rem; text-decoration:none; color:#fff; opacity:.85; transition:opacity .2s, color .3s}
+@media (min-width:1180px){ .nav{display:flex} }
+.nav a{font-size:.85rem; white-space:nowrap; text-decoration:none; color:#fff; opacity:.85; transition:opacity .2s, color .3s}
 .nav a:hover{opacity:1}
 .hdr.solid .nav a{color:var(--ink); opacity:.7}
 .hdr.solid .nav a:hover{opacity:1; color:var(--verde)}
 .hdr .btn{display:none; padding:12px 22px; font-size:.83rem}
-@media (min-width:960px){ .hdr .btn{display:inline-flex} }
+@media (min-width:760px){ .hdr .btn{display:inline-flex; white-space:nowrap} }
 
 /* ===================== HERO ===================== */
 .hero{position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; background:var(--verde)}
@@ -150,17 +149,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rosa); outline-offs
     linear-gradient(180deg, rgba(21,30,28,.55) 0%, rgba(21,30,28,.12) 34%, rgba(21,30,28,.62) 72%, rgba(21,30,28,.9) 100%),
     radial-gradient(120% 80% at 50% 100%, rgba(46,75,69,.55) 0%, rgba(46,75,69,0) 60%);
 }
-/* SIGNATURE: halo que respira */
 .halo{
   position:absolute; left:50%; top:46%; width:min(76vw,560px); aspect-ratio:1; transform:translate(-50%,-50%);
   border-radius:50%; pointer-events:none;
   background:radial-gradient(circle, rgba(238,241,239,.20) 0%, rgba(238,241,239,.07) 45%, rgba(238,241,239,0) 68%);
   animation:respira 10s ease-in-out infinite;
 }
-.halo::after{
-  content:""; position:absolute; inset:14%; border-radius:50%;
-  border:1px solid rgba(238,241,239,.16);
-}
+.halo::after{content:""; position:absolute; inset:14%; border-radius:50%; border:1px solid rgba(238,241,239,.16)}
 @keyframes respira{
   0%,100%{transform:translate(-50%,-50%) scale(.86); opacity:.5}
   40%    {transform:translate(-50%,-50%) scale(1.08); opacity:.95}
@@ -168,114 +163,132 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rosa); outline-offs
 }
 .hero__conteudo{position:relative; z-index:2; padding-bottom:clamp(46px,11vh,96px); padding-top:130px; width:100%; color:#fff}
 .hero__conteudo .eyebrow{color:rgba(255,255,255,.72)}
-.hero h1{color:#fff; max-width:15ch}
+.hero h1{color:#fff; max-width:16ch}
 .hero h1 em{font-style:italic; color:var(--areia)}
-.hero p{color:rgba(255,255,255,.84); max-width:46ch; margin-top:22px; font-size:clamp(1rem,2.7vw,1.14rem)}
+.hero p{color:rgba(255,255,255,.84); max-width:48ch; margin-top:22px; font-size:clamp(1rem,2.7vw,1.14rem)}
 .hero .btn{margin-top:30px}
-.hero__local{
+.hero__apoio{
   margin-top:28px; padding-top:22px; border-top:1px solid rgba(255,255,255,.2);
-  display:flex; flex-wrap:wrap; gap:10px 26px; font-size:.78rem; letter-spacing:.06em;
-  text-transform:uppercase; color:rgba(255,255,255,.7);
+  font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.72); max-width:60ch;
 }
 
-/* ===================== FAIXA CREDENCIAIS ===================== */
-.cred{background:var(--mist); padding:26px 0}
-.cred ul{list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:1fr}
-@media (min-width:760px){ .cred ul{grid-template-columns:repeat(3,1fr); gap:28px} }
-.cred li{display:flex; gap:12px; align-items:flex-start; font-size:.88rem; line-height:1.45; color:rgba(21,30,28,.78)}
-.cred li span{color:var(--sage); font-size:1.1rem; line-height:1.2}
-
-/* ===================== RECONHECIMENTO ===================== */
-.reco{background:var(--branco)}
-.reco__grid{display:grid; gap:12px; margin-top:36px}
-@media (min-width:760px){ .reco__grid{grid-template-columns:1fr 1fr; gap:14px} }
-.reco__item{
+/* ===================== ROTINA ===================== */
+.rotina{background:var(--branco)}
+.rotina__grid{display:grid; gap:12px; margin-top:36px}
+@media (min-width:760px){ .rotina__grid{grid-template-columns:1fr 1fr; gap:14px} }
+.rotina__item{
   padding:22px 24px; border:1px solid var(--linha); border-radius:var(--r);
   font-size:1rem; line-height:1.5; color:rgba(21,30,28,.8); background:var(--branco);
   transition:border-color .3s, background .3s;
 }
-.reco__item:hover{border-color:var(--sage); background:var(--mist)}
-.reco__fecho{
+.rotina__item:hover{border-color:var(--sage); background:var(--mist)}
+.rotina__fecho{
   margin-top:36px; font-family:var(--serif); font-size:clamp(1.25rem,3.6vw,1.7rem);
-  font-style:italic; font-weight:300; color:var(--verde); line-height:1.35; max-width:32ch;
+  font-style:italic; font-weight:300; color:var(--verde); line-height:1.35; max-width:36ch;
 }
 
+/* ===================== ABORDAGEM ===================== */
+.abordagem{background:var(--verde); color:#fff}
+.abordagem .eyebrow{color:rgba(255,255,255,.6)}
+.abordagem__grid{display:grid; gap:26px}
+@media (min-width:900px){ .abordagem__grid{grid-template-columns:1fr 1fr; gap:70px; align-items:end} }
+.abordagem h2{color:#fff; max-width:16ch}
+.abordagem p{color:rgba(255,255,255,.8); font-size:clamp(1.02rem,2.6vw,1.14rem); margin:0}
+
+/* ===================== AVALIAÇÃO (blocos) ===================== */
+.blocos{background:var(--mist)}
+.blocos__grid{display:grid; gap:2px; margin-top:48px; background:rgba(21,30,28,.1); border-radius:var(--r); overflow:hidden}
+@media (min-width:640px){ .blocos__grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .blocos__grid{grid-template-columns:repeat(5,1fr)} }
+.bloco{background:var(--mist); padding:30px 24px 32px}
+.bloco h3{margin-bottom:10px; color:var(--verde)}
+.bloco p{font-size:.93rem; color:rgba(21,30,28,.72); margin:0}
+
+/* ===================== COMO FUNCIONA ===================== */
+.jornada{background:var(--areia)}
+.jornada__grid{display:grid; gap:2px; margin-top:48px; background:rgba(21,30,28,.1); border-radius:var(--r); overflow:hidden}
+@media (min-width:640px){ .jornada__grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .jornada__grid{grid-template-columns:repeat(4,1fr)} }
+.passo{background:var(--areia); padding:32px 26px 36px}
+.passo__n{font-family:var(--serif); font-size:2.4rem; font-weight:300; color:var(--verde); line-height:1; display:block; margin-bottom:16px; opacity:.55}
+.passo h3{margin-bottom:10px}
+.passo p{font-size:.93rem; color:rgba(21,30,28,.72); margin:0}
+.jornada__cta{margin-top:40px}
+
 /* ===================== SOBRE ===================== */
-.sobre{background:var(--mist)}
+.sobre{background:var(--branco)}
 .sobre__grid{display:grid; gap:38px}
 @media (min-width:900px){ .sobre__grid{grid-template-columns:0.85fr 1fr; gap:70px; align-items:center} }
 .sobre__foto{position:relative; border-radius:var(--r); overflow:hidden; aspect-ratio:4/5}
 .sobre__foto img{width:100%;height:100%;object-fit:cover}
 .sobre__foto::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(21,30,28,.06)}
-.assina{font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--verde); margin-top:30px}
-.assina small{display:block; font-family:var(--sans); font-style:normal; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sage); margin-top:6px}
+.cred{margin-top:30px; border-top:1px solid var(--linha)}
+.cred__item{border-bottom:1px solid var(--linha); padding:15px 0; display:flex; gap:14px; font-size:.92rem; line-height:1.5; color:rgba(21,30,28,.76)}
+.cred__item b{font-weight:500; color:var(--ink)}
+.cred__item span{color:var(--sage); font-size:.7rem; letter-spacing:.1em; padding-top:5px; flex:none; width:26px}
+.ident{margin-top:24px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sage)}
 
-.form{margin-top:34px; border-top:1px solid var(--linha)}
-.form__item{border-bottom:1px solid var(--linha); padding:15px 0; display:flex; gap:14px; font-size:.92rem; line-height:1.5; color:rgba(21,30,28,.76)}
-.form__item b{font-weight:500; color:var(--ink)}
-.form__item span{color:var(--sage); font-size:.7rem; letter-spacing:.1em; padding-top:5px; flex:none; width:26px}
-
-/* ===================== PILARES ===================== */
-.pilares{background:var(--verde); color:#fff}
-.pilares .eyebrow{color:rgba(255,255,255,.6)}
-.pilares h2{color:#fff; max-width:18ch}
-.pilares__grid{display:grid; gap:34px; margin-top:52px}
-@media (min-width:820px){ .pilares__grid{grid-template-columns:repeat(3,1fr); gap:44px} }
-.pilar{padding-top:24px; border-top:1px solid rgba(255,255,255,.24)}
-.pilar h3{color:#fff; margin-bottom:12px}
-.pilar p{color:rgba(255,255,255,.72); font-size:.95rem; margin:0}
-
-/* ===================== ESPECIALIDADES ===================== */
-.esp{background:var(--branco)}
-.esp__head{display:grid; gap:18px}
-@media (min-width:900px){ .esp__head{grid-template-columns:1fr .8fr; align-items:end; gap:60px} }
-.esp__grid{display:grid; gap:16px; margin-top:48px; grid-template-columns:1fr}
-@media (min-width:640px){ .esp__grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:1000px){ .esp__grid{grid-template-columns:repeat(3,1fr); gap:20px} }
-.card{
-  position:relative; display:block; text-decoration:none; border-radius:var(--r);
-  overflow:hidden; background:var(--mist); isolation:isolate;
-  transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease;
+/* ===================== FAQ ===================== */
+.faq{background:var(--mist)}
+.faq__grid{display:grid; gap:30px}
+@media (min-width:900px){ .faq__grid{grid-template-columns:.8fr 1.2fr; gap:70px} }
+.faq__lista{border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{
+  list-style:none; cursor:pointer; padding:22px 40px 22px 0; position:relative;
+  font-family:var(--serif); font-size:clamp(1.08rem,3vw,1.28rem); line-height:1.35;
 }
-.card:hover{transform:translateY(-4px); box-shadow:0 16px 40px rgba(21,30,28,.14)}
-.card__img{aspect-ratio:4/3; overflow:hidden; background:var(--areia)}
-.card__img img{width:100%;height:100%;object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.3,1)}
-.card:hover .card__img img{transform:scale(1.05)}
-.card__txt{padding:22px 24px 26px}
-.card__txt h3{margin-bottom:8px}
-.card__txt p{font-size:.9rem; color:rgba(21,30,28,.66); margin:0 0 16px}
-.card__link{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--verde); display:inline-flex; align-items:center; gap:8px}
-.card__link svg{width:13px;height:13px; transition:transform .3s}
-.card:hover .card__link svg{transform:translateX(4px)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:""; position:absolute; right:6px; top:50%; width:12px; height:12px; margin-top:-8px;
+  border-right:1.5px solid var(--verde); border-bottom:1.5px solid var(--verde); transform:rotate(45deg);
+  transition:transform .3s ease;
+}
+.faq details[open] summary::after{transform:rotate(225deg); margin-top:-2px}
+.faq details p{margin:0 0 22px; color:rgba(21,30,28,.74); font-size:.98rem; max-width:62ch}
 
-/* ===================== JORNADA ===================== */
-.jornada{background:var(--areia)}
-.jornada__grid{display:grid; gap:2px; margin-top:48px; background:rgba(21,30,28,.1); border-radius:var(--r); overflow:hidden}
-@media (min-width:820px){ .jornada__grid{grid-template-columns:repeat(3,1fr)} }
-.passo{background:var(--areia); padding:32px 26px 36px}
-.passo__n{font-family:var(--serif); font-size:2.4rem; font-weight:300; color:var(--verde); line-height:1; display:block; margin-bottom:16px; opacity:.55}
-.passo h3{margin-bottom:10px}
-.passo p{font-size:.93rem; color:rgba(21,30,28,.72); margin:0}
-
-/* ===================== CTA ===================== */
-.cta{background:var(--verde); color:#fff; text-align:center}
-.cta h2{color:#fff; max-width:20ch; margin:0 auto}
+/* ===================== CTA + FORMULÁRIO ===================== */
+.cta{background:var(--verde); color:#fff}
+.cta__grid{display:grid; gap:40px}
+@media (min-width:960px){ .cta__grid{grid-template-columns:1fr 1fr; gap:70px; align-items:center} }
+.cta h2{color:#fff; max-width:16ch}
 .cta h2 em{font-style:italic; color:var(--areia)}
-.cta p{color:rgba(255,255,255,.76); max-width:44ch; margin:22px auto 0}
-.cta .btn{margin-top:34px}
+.cta__txt p{color:rgba(255,255,255,.78); max-width:44ch; margin-top:22px}
 
-/* ===================== CONTATO ===================== */
-.contato{background:var(--mist)}
-.contato__grid{display:grid; gap:40px}
-@media (min-width:900px){ .contato__grid{grid-template-columns:1fr 1fr; gap:70px; align-items:start} }
-.info{list-style:none; margin:34px 0 0; padding:0}
-.info li{padding:18px 0; border-top:1px solid var(--linha)}
-.info li:last-child{border-bottom:1px solid var(--linha)}
-.info b{display:block; font-family:var(--sans); font-size:.7rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--sage); margin-bottom:6px}
-.info a{text-decoration:none; color:var(--ink); font-size:1.02rem; transition:color .2s}
-.info a:hover{color:var(--verde)}
-.mapa{border-radius:var(--r); overflow:hidden; border:1px solid var(--linha); min-height:340px; background:var(--areia)}
-.mapa iframe{width:100%; height:100%; min-height:340px; border:0; display:block; filter:grayscale(.35) contrast(.95)}
+.lf{background:var(--branco); color:var(--ink); border-radius:var(--r); padding:34px 24px 30px; box-shadow:0 24px 60px rgba(0,0,0,.22)}
+@media (min-width:640px){ .lf{padding:44px 42px 38px} }
+.lf__titulo{font-family:var(--serif); font-weight:300; font-size:clamp(1.6rem,4.6vw,2.1rem); line-height:1.15; margin:0}
+.lf__texto{margin:10px 0 0; font-size:.95rem; color:rgba(21,30,28,.66)}
+.lf__form{display:flex; flex-direction:column; gap:16px; margin-top:26px}
+.lf__campo{display:flex; flex-direction:column; gap:6px}
+.lf__campo label{font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; font-weight:500; color:rgba(21,30,28,.62)}
+.lf__campo input,.lf__campo select{
+  width:100%; height:50px; padding:0 14px; border:1px solid rgba(21,30,28,.2); border-radius:10px;
+  background-color:#fff; color:var(--ink); font:400 16px/24px var(--sans); outline:none;
+  -webkit-appearance:none; appearance:none; transition:border-color .2s, box-shadow .2s;
+}
+.lf__campo input::placeholder{color:rgba(21,30,28,.38)}
+.lf__campo select{padding-right:40px; cursor:pointer; background-repeat:no-repeat; background-position:right 16px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237E9A8E' stroke-width='1.5'/%3E%3C/svg%3E")}
+.lf__campo select:invalid{color:rgba(21,30,28,.45)}
+.lf__campo input:focus,.lf__campo select:focus{border-color:var(--verde); box-shadow:0 0 0 3px rgba(126,154,142,.3)}
+.lf__campo.tem-erro input,.lf__campo.tem-erro select{border-color:var(--erro)}
+.lf__erro{font-size:.8rem; line-height:1.3; color:var(--erro)}
+.lf__erro:empty{display:none}
+.lf__campo .lf__consent{text-transform:none; letter-spacing:0; font-weight:400; display:flex; gap:12px; align-items:flex-start; font-size:.86rem; line-height:1.5; color:rgba(21,30,28,.76); cursor:pointer}
+.lf__consent input{flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--verde); cursor:pointer}
+.lf__consent a{color:var(--verde); text-underline-offset:2px}
+.lf__campo.tem-erro .lf__consent{color:var(--erro)}
+.lf__enviar{width:100%; margin-top:6px}
+.lf__enviar[disabled]{opacity:.6; cursor:wait; transform:none}
+.lf__micro{margin:0; text-align:center; font-size:.78rem; color:rgba(21,30,28,.55)}
+.lf__sucesso{text-align:center; padding:22px 0 8px}
+.lf__sucesso svg{width:64px; height:64px; margin:0 auto 18px; display:block}
+.lf__sucesso svg circle,.lf__sucesso svg path{fill:none; stroke:var(--verde); stroke-linecap:round; stroke-linejoin:round}
+.lf__sucesso svg circle{stroke-width:1.5}
+.lf__sucesso svg path{stroke-width:2.5}
+.lf__sucesso h3{font-size:clamp(1.4rem,4vw,1.8rem)}
+.lf__sucesso p{margin:12px auto 0; max-width:36ch; color:rgba(21,30,28,.7)}
 
 /* ===================== RODAPÉ ===================== */
 .ft{background:var(--ink); color:rgba(255,255,255,.62); padding:56px 0 100px; font-size:.85rem}
@@ -285,11 +298,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rosa); outline-offs
 .ft__links{display:flex; flex-wrap:wrap; gap:22px}
 .ft__links a{text-decoration:none; color:rgba(255,255,255,.66); font-size:.85rem}
 .ft__links a:hover{color:#fff}
-.ft__bottom{padding-top:26px; display:grid; gap:10px; font-size:.76rem; line-height:1.6; color:rgba(255,255,255,.42)}
+.ft__bottom{padding-top:26px; display:grid; gap:10px; font-size:.76rem; line-height:1.6; color:rgba(255,255,255,.46)}
+.ft__urgencia{color:rgba(255,255,255,.8); font-size:.82rem}
 
 /* ===================== WHATSAPP FLUTUANTE ===================== */
 .zap{
-  position:fixed; z-index:9999; right:18px; bottom:18px;
+  position:fixed; z-index:800; right:18px; bottom:18px;
   bottom:calc(18px + env(safe-area-inset-bottom));
   width:58px; height:58px; display:flex; justify-content:center; align-items:center;
   background:#00AD57; border-radius:100%; box-shadow:0 6px 22px rgba(0,0,0,.24);
@@ -319,280 +333,261 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="#topo" class="marca">Dra. Patrícia Fonseca<small>Psiquiatria · Medicina Integrativa</small></a>
+    <a href="#topo" class="marca">Dra. Patrícia Fonseca<small>Saúde mental para empresários</small></a>
     <nav class="nav">
+      <a href="#rotina">A rotina</a>
+      <a href="#abordagem">A abordagem</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#sobre">A médica</a>
-      <a href="#cuidado">O cuidado</a>
-      <a href="#especialidades">Especialidades</a>
-      <a href="#jornada">Como funciona</a>
-      <a href="#contato">Contato</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn" href="https://tintim.link/whatsapp/28d10abf-f2eb-492a-a269-e93fea85da71/7cfc80e4-c8d8-4b86-af35-7f62557ce5de" target="_blank" rel="noopener" data-cta="header">Agendar consulta</a>
+    <a class="btn" href="#avaliacao" data-form-cta="header">Solicitar minha avaliação</a>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
+<!-- ============ 1. HERO ============ -->
 <section class="hero" id="topo">
   <div class="hero__bg">
-    <img src="https://static.wixstatic.com/media/12d538_72c76d0de0094a26b6fc8b7d1eb33843~mv2.jpg/v1/fill/w_960,h_1280,al_c,q_85,enc_auto/64b78213-a8a0-44d9-86cd-7a76c4f3fce6_JPG.jpg" alt="Dra. Patrícia Fonseca em seu consultório em Porto Velho" fetchpriority="high">
+    <img src="https://static.wixstatic.com/media/12d538_72c76d0de0094a26b6fc8b7d1eb33843~mv2.jpg/v1/fill/w_960,h_1280,al_c,q_85,enc_auto/64b78213-a8a0-44d9-86cd-7a76c4f3fce6_JPG.jpg" alt="Dra. Patrícia Fonseca em seu consultório" fetchpriority="high">
   </div>
   <div class="hero__veu"></div>
   <div class="halo" aria-hidden="true"></div>
 
   <div class="wrap hero__conteudo">
-    <span class="eyebrow">Porto Velho · Rondônia</span>
-    <h1>Cuidar da mente é cuidar da <em>vida inteira</em>.</h1>
-    <p>Psiquiatria e Medicina Integrativa em um atendimento que começa pela escuta — e considera tudo o que influencia o seu bem-estar.</p>
-    <a class="btn btn--claro" href="https://tintim.link/whatsapp/28d10abf-f2eb-492a-a269-e93fea85da71/7cfc80e4-c8d8-4b86-af35-7f62557ce5de" target="_blank" rel="noopener" data-cta="hero">
-      Agendar consulta
+    <span class="eyebrow">Saúde mental para empresários</span>
+    <!-- Teste A/B: ?h=b ou ?h=c na URL troca a headline (ver script no fim da página) -->
+    <h1 id="headline">Sua empresa tem gestão. E a sua <em>saúde mental</em>?</h1>
+    <p>Você acompanha caixa, equipe e metas de perto. Quem toma todas essas decisões também precisa de uma avaliação cuidadosa e individualizada.</p>
+    <a class="btn btn--claro" href="#avaliacao" data-form-cta="hero">
+      Solicitar minha avaliação
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <div class="hero__local">
-      <span>Dra. Patrícia Fonseca</span>
-      <span>CRM-RO 7194</span>
-      <span>Atendimento presencial</span>
-    </div>
+    <div class="hero__apoio">Para donos e sócios de empresas. Atendimento com sigilo médico.</div>
   </div>
 </section>
 
-<!-- ============ CREDENCIAIS ============ -->
-<section class="cred">
-  <div class="wrap">
-    <ul>
-      <li><span>—</span><div>Pós-graduada em <b>Psiquiatria</b> pelo Hospital Albert Einstein</div></li>
-      <li><span>—</span><div>Pós-graduada em <b>Medicina Integrativa</b></div></li>
-      <li><span>—</span><div>Conduta baseada em <b>evidências científicas</b>, com plano individualizado</div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ RECONHECIMENTO ============ -->
-<section class="sec reco">
+<!-- ============ 2. A ROTINA DE QUEM É DONO ============ -->
+<section class="sec rotina" id="rotina">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Talvez você reconheça</span>
-      <h2>Não é frescura, nem falta de força de vontade.</h2>
-      <p class="lead" style="max-width:52ch; margin-top:20px">Muita gente convive anos com sintomas que atrapalham o dia inteiro antes de procurar ajuda. Alguns dos motivos mais comuns para uma primeira consulta:</p>
+      <span class="eyebrow">A rotina de quem é dono</span>
+      <h2>O expediente acaba. A empresa continua na sua cabeça.</h2>
+      <p class="lead" style="max-width:52ch; margin-top:20px">Dinheiro, pessoas, rumo do negócio: a decisão final é sua. E quase nunca há com quem dividir esse peso.</p>
     </div>
 
-    <div class="reco__grid">
-      <div class="reco__item rv">Ansiedade que não desliga, mesmo quando está tudo “sob controle”.</div>
-      <div class="reco__item rv">Cansaço e desânimo que não passam com descanso.</div>
-      <div class="reco__item rv">Sono ruim, acordar sem sentir que dormiu.</div>
-      <div class="reco__item rv">Oscilações de humor, irritabilidade e choro fácil.</div>
-      <div class="reco__item rv">Menopausa afetando humor, memória e disposição.</div>
-      <div class="reco__item rv">Dificuldade de emagrecer, compulsão e relação difícil com a comida.</div>
+    <div class="rotina__grid">
+      <div class="rotina__item rv">O fluxo de caixa volta à mente na hora de dormir.</div>
+      <div class="rotina__item rv">O celular vai ao jantar, ao fim de semana e às férias.</div>
+      <div class="rotina__item rv">Parar gera culpa, como se a operação fosse desandar.</div>
+      <div class="rotina__item rv">A paciência com equipe, sócios e família encurtou.</div>
+      <div class="rotina__item rv">Decisões simples passaram a custar mais energia.</div>
+      <div class="rotina__item rv">Sono, exames e lazer ficam para depois do próximo fechamento.</div>
     </div>
 
-    <p class="reco__fecho rv">Nenhum desses sintomas conta a história sozinho. Por isso a consulta começa entendendo você — e não só o que você sente.</p>
+    <p class="rotina__fecho rv">Se isso virou rotina, vale investigar. As causas variam de pessoa para pessoa.</p>
   </div>
 </section>
 
-<!-- ============ SOBRE ============ -->
+<!-- ============ 3. A ABORDAGEM ============ -->
+<section class="sec abordagem" id="abordagem">
+  <div class="wrap abordagem__grid">
+    <div class="rv">
+      <span class="eyebrow">A abordagem</span>
+      <h2>Psiquiatria com olhar integrativo</h2>
+    </div>
+    <p class="rv">A sobrecarga não fica restrita ao horário comercial, e a avaliação também não olha só para o trabalho. Saúde física, sono, hábitos e rotina são analisados junto com a saúde mental. O cuidado é planejado para a sua realidade.</p>
+  </div>
+</section>
+
+<!-- ============ 4. O QUE ENTRA NA AVALIAÇÃO ============ -->
+<section class="sec blocos" id="avaliacao-inclui">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">O que entra na avaliação</span>
+      <h2>Um olhar sobre você, além do cargo</h2>
+    </div>
+    <div class="blocos__grid">
+      <div class="bloco rv"><h3>Negócio</h3><p>Peso das decisões, sociedade, equipe e momento da empresa.</p></div>
+      <div class="bloco rv"><h3>Mente</h3><p>Humor, ansiedade, foco e histórico emocional.</p></div>
+      <div class="bloco rv"><h3>Corpo</h3><p>Condições de saúde, exames e medicações em uso.</p></div>
+      <div class="bloco rv"><h3>Sono</h3><p>Horários, despertares e qualidade do descanso.</p></div>
+      <div class="bloco rv"><h3>Hábitos</h3><p>Alimentação, atividade física, álcool e estimulantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. COMO FUNCIONA ============ -->
+<section class="sec jornada" id="como-funciona">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato ao acompanhamento</h2>
+    </div>
+    <div class="jornada__grid">
+      <div class="passo rv">
+        <span class="passo__n">01</span>
+        <h3>Contato</h3>
+        <p>Você preenche o formulário e a equipe retorna para agendar.</p>
+      </div>
+      <div class="passo rv">
+        <span class="passo__n">02</span>
+        <h3>Avaliação</h3>
+        <p>Consulta para entender sua história, sua rotina na empresa e o que precisa de cuidado.</p>
+      </div>
+      <div class="passo rv">
+        <span class="passo__n">03</span>
+        <h3>Plano individualizado</h3>
+        <p>Condutas definidas para o seu caso, com medicação quando houver indicação.</p>
+      </div>
+      <div class="passo rv">
+        <span class="passo__n">04</span>
+        <h3>Acompanhamento</h3>
+        <p>Retornos para rever a evolução e ajustar o plano à sua fase.</p>
+      </div>
+    </div>
+    <div class="jornada__cta rv">
+      <a class="btn" href="#avaliacao" data-form-cta="como-funciona">
+        Solicitar minha avaliação
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SOBRE A MÉDICA ============ -->
 <section class="sec sobre" id="sobre">
   <div class="wrap sobre__grid">
     <div class="sobre__foto rv">
       <img src="https://static.wixstatic.com/media/12d538_de6619ce6cb647a09ec7e8020a65f2fb~mv2.jpg/v1/fill/w_980,h_822,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/dra-patricia-fonseca.jpg" alt="Retrato da Dra. Patrícia Fonseca" loading="lazy">
     </div>
     <div class="rv">
-      <span class="eyebrow">A médica</span>
-      <h2>Uma escuta atenta antes de qualquer conduta.</h2>
-      <p class="lead" style="margin-top:22px">Médica psiquiatra com atuação em Medicina Integrativa, a Dra. Patrícia une as duas formações para enxergar o paciente por inteiro: os sintomas, sim — e também o sono, a rotina, os hormônios, a alimentação e a história de vida que sustentam esses sintomas.</p>
-      <p class="lead">O atendimento é individualizado. Cada plano é construído junto com o paciente, respeitando o momento, as necessidades e o ritmo de cada um.</p>
+      <span class="eyebrow">Sobre a médica</span>
+      <h2>Dra. Patrícia Fonseca</h2>
+      <p class="lead" style="margin-top:22px">Médica com atuação voltada à saúde mental, com olhar integrativo e individualizado.</p>
 
-      <div class="form">
-        <div class="form__item"><span>01</span><div><b>Psiquiatria</b> — Pós-graduação pelo Hospital Israelita Albert Einstein</div></div>
-        <div class="form__item"><span>02</span><div><b>Medicina Integrativa</b> — Pós-graduação</div></div>
-        <div class="form__item"><span>03</span><div><b>CRM-RO 7194</b> — Atendimento em Porto Velho / RO</div></div>
+      <div class="cred">
+        <div class="cred__item"><span>01</span><div><b>Psiquiatria</b> — Pós-graduação pelo Hospital Israelita Albert Einstein</div></div>
+        <div class="cred__item"><span>02</span><div><b>Medicina Integrativa</b> — Pós-graduação</div></div>
+        <div class="cred__item"><span>03</span><div><b>CRM-RO 7194</b> — Atendimento em Porto Velho / RO</div></div>
       </div>
 
-      <div class="assina">Dra. Patrícia Fonseca<small>Psiquiatria e Medicina Integrativa</small></div>
+      <div class="ident">Médica · CRM-RO 7194 · Pós-graduação em Psiquiatria e em Medicina Integrativa</div>
     </div>
   </div>
 </section>
 
-<!-- ============ PILARES ============ -->
-<section class="sec pilares" id="cuidado">
-  <div class="wrap">
+<!-- ============ 7. PERGUNTAS FREQUENTES ============ -->
+<section class="sec faq" id="duvidas">
+  <div class="wrap faq__grid">
     <div class="rv">
-      <span class="eyebrow">O cuidado aqui</span>
-      <h2>Medicina humanizada, com método.</h2>
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Antes de solicitar</h2>
     </div>
-    <div class="pilares__grid">
-      <div class="pilar rv">
-        <h3>Escuta como ponto de partida</h3>
-        <p>A consulta tem tempo. Antes de qualquer conduta, entender o contexto: rotina, história, o que já foi tentado e o que não funcionou.</p>
+    <div class="faq__lista rv">
+      <details>
+        <summary>Minha agenda é cheia. Como encaixo o atendimento?</summary>
+        <p>No primeiro contato, a equipe combina com você o horário da avaliação e a frequência dos retornos.</p>
+      </details>
+      <details>
+        <summary>Psiquiatria é só para casos graves?</summary>
+        <p>Não. A avaliação também serve para quem percebe mudanças no sono, no humor, na energia ou no foco e quer entender o motivo.</p>
+      </details>
+      <details>
+        <summary>Vou precisar tomar remédio?</summary>
+        <p>Depende da avaliação. A medicação é considerada quando há indicação, e a decisão é conversada com você.</p>
+      </details>
+      <details>
+        <summary>Alguém da minha empresa pode ficar sabendo?</summary>
+        <p>O que você trata em consulta é protegido pelo sigilo médico. Os dados do formulário seguem a LGPD.</p>
+      </details>
+      <details>
+        <summary>Onde é o atendimento?</summary>
+        <p>Atendimento presencial na Av. José Vieira Caúla, 4032 — Agenor de Carvalho, Porto Velho / RO.</p>
+      </details>
+      <details>
+        <summary>Atende por convênio?</summary>
+        <p>A equipe informa valores e formas de pagamento no primeiro contato.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CTA FINAL + FORMULÁRIO ============ -->
+<section class="sec cta" id="avaliacao">
+  <div class="wrap cta__grid">
+    <div class="cta__txt rv">
+      <span class="eyebrow" style="color:rgba(255,255,255,.6)">Avaliação</span>
+      <h2>Você reserva horário para todo mundo. <em>Falta o seu.</em></h2>
+      <p>Deixe seus dados. A equipe retorna para agendar sua avaliação.</p>
+    </div>
+
+    <div class="lf rv" id="lead-form">
+      <div class="lf__view" data-lf-view="form">
+        <h3 class="lf__titulo">Solicite sua avaliação</h3>
+        <p class="lf__texto">Informe seus dados para a equipe entrar em contato.</p>
+        <form class="lf__form" novalidate>
+          <div class="lf__campo" data-campo="nome">
+            <label for="lf-nome">Nome</label>
+            <input id="lf-nome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome">
+            <span class="lf__erro" id="lf-nome-err" aria-live="polite"></span>
+          </div>
+          <div class="lf__campo" data-campo="email">
+            <label for="lf-email">E-mail</label>
+            <input id="lf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="seuemail@exemplo.com">
+            <span class="lf__erro" id="lf-email-err" aria-live="polite"></span>
+          </div>
+          <div class="lf__campo" data-campo="telefone">
+            <label for="lf-telefone">Telefone (WhatsApp)</label>
+            <input id="lf-telefone" name="telefone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 99999-9999">
+            <span class="lf__erro" id="lf-telefone-err" aria-live="polite"></span>
+          </div>
+          <div class="lf__campo" data-campo="profissao">
+            <label for="lf-profissao">Profissão</label>
+            <select id="lf-profissao" name="profissao" required>
+              <option value="" disabled selected>Selecione sua profissão</option>
+              <!-- opções preenchidas pelo assets/lead-form.js (lista e score ficam lá) -->
+            </select>
+            <span class="lf__erro" id="lf-profissao-err" aria-live="polite"></span>
+          </div>
+          <div class="lf__campo" data-campo="consentimento">
+            <label class="lf__consent" for="lf-consentimento">
+              <input id="lf-consentimento" name="consentimento" type="checkbox" value="sim">
+              <span>Autorizo o contato por e-mail, telefone ou WhatsApp e concordo com a <a href="/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <span class="lf__erro" id="lf-consentimento-err" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn lf__enviar">Solicitar minha avaliação</button>
+          <p class="lf__micro">Seus dados são usados apenas para este contato.</p>
+        </form>
       </div>
-      <div class="pilar rv">
-        <h3>Corpo e mente na mesma avaliação</h3>
-        <p>Sono, hormônios, intestino, nutrientes e metabolismo influenciam diretamente o humor. Tudo entra na leitura do caso.</p>
-      </div>
-      <div class="pilar rv">
-        <h3>Plano individual, revisado no percurso</h3>
-        <p>Nada de protocolo pronto. A conduta é ajustada ao longo do acompanhamento, conforme a sua resposta ao tratamento.</p>
+
+      <div class="lf__view lf__sucesso" data-lf-view="sucesso" role="status" tabindex="-1" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3>Solicitação recebida.</h3>
+        <p>A equipe entrará em contato pelo telefone ou e-mail informado.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ESPECIALIDADES ============ -->
-<section class="sec esp" id="especialidades">
-  <div class="wrap">
-    <div class="esp__head rv">
-      <div>
-        <span class="eyebrow">Especialidades</span>
-        <h2>Áreas de atendimento</h2>
-      </div>
-      <p class="lead" style="margin:0">Cada condição é avaliada de forma individual. A indicação de tratamento só é definida em consulta.</p>
-    </div>
-
-    <div class="esp__grid">
-
-      <a class="card rv" href="https://tintim.link/s/Sj5CIszO" target="_blank" rel="noopener" data-cta="esp-ansiedade">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_bd37907aabf44b678284ee149c65a33c~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Ansiedade" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Ansiedade</h3>
-          <p>Avaliação e tratamento para reduzir sintomas e recuperar o equilíbrio emocional no dia a dia.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://tintim.link/s/IwAovBlc" target="_blank" rel="noopener" data-cta="esp-depressao">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_62adb0a5089442988194bc0a24db4d01~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Depressão" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Depressão</h3>
-          <p>Acompanhamento clínico para o fortalecimento da saúde mental, com conduta ajustada a cada caso.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://tintim.link/s/KWr85Q8Y" target="_blank" rel="noopener" data-cta="esp-menopausa">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_179ff69f7ef54b3a998e24cbc73e7093~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Menopausa" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Menopausa</h3>
-          <p>Abordagem integrativa para os impactos hormonais no humor, no sono e na disposição.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://tintim.link/s/iLguDfaj" target="_blank" rel="noopener" data-cta="esp-obesidade">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_fe866c33547e4bdfb453df316832909d~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Obesidade" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Obesidade</h3>
-          <p>Cuidado voltado à saúde metabólica e nutricional, incluindo a relação emocional com a comida.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://tintim.link/s/6JlMgxZb" target="_blank" rel="noopener" data-cta="esp-neuromodulacao">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_b7ae7626fdfa44afb0821a5f9b01ba76~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Neuromodulação" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Neuromodulação</h3>
-          <p>Técnicas para o ajuste funcional do cérebro, indicadas conforme avaliação clínica.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://tintim.link/s/A1IVs1ig" target="_blank" rel="noopener" data-cta="esp-terapias-injetaveis">
-        <div class="card__img"><img src="https://static.wixstatic.com/media/12d538_50b752a75cf64f6eb6236772a595e3e1~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/ai-generated-IMAGE.jpg" alt="Terapias injetáveis" loading="lazy"></div>
-        <div class="card__txt">
-          <h3>Terapias injetáveis</h3>
-          <p>Protocolos clínicos de precisão para condições específicas, sempre com indicação médica.</p>
-          <span class="card__link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ JORNADA ============ -->
-<section class="sec jornada" id="jornada">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Do primeiro contato ao acompanhamento.</h2>
-    </div>
-    <div class="jornada__grid">
-      <div class="passo rv">
-        <span class="passo__n">01</span>
-        <h3>Agendamento pelo WhatsApp</h3>
-        <p>Você fala com a secretaria, tira dúvidas sobre valores e escolhe o melhor horário. Sem formulário longo.</p>
-      </div>
-      <div class="passo rv">
-        <span class="passo__n">02</span>
-        <h3>Consulta e avaliação</h3>
-        <p>Uma conversa aprofundada sobre sintomas, rotina e histórico. Quando necessário, exames complementares são solicitados.</p>
-      </div>
-      <div class="passo rv">
-        <span class="passo__n">03</span>
-        <h3>Plano e acompanhamento</h3>
-        <p>Conduta individualizada e retornos para acompanhar a evolução e ajustar o que for preciso.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="sec cta">
-  <div class="wrap">
-    <h2>Você não precisa continuar assim <em>para sempre</em>.</h2>
-    <p>O primeiro passo é uma conversa. Agende sua consulta e comece a entender o que está por trás do que você sente.</p>
-    <a class="btn btn--claro" href="https://tintim.link/whatsapp/28d10abf-f2eb-492a-a269-e93fea85da71/7cfc80e4-c8d8-4b86-af35-7f62557ce5de" target="_blank" rel="noopener" data-cta="secao-final">
-      Agendar consulta
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- ============ CONTATO ============ -->
-<section class="sec contato" id="contato">
-  <div class="wrap contato__grid">
-    <div class="rv">
-      <span class="eyebrow">Contato</span>
-      <h2>Onde nos encontrar</h2>
-      <ul class="info">
-        <li>
-          <b>Endereço</b>
-          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Vieira+Ca%C3%BAla,+4032,+Agenor+de+Carvalho,+Porto+Velho+-+RO" target="_blank" rel="noopener">Av. José Vieira Caúla, 4032 — Agenor de Carvalho<br>Porto Velho / RO</a>
-        </li>
-        <li>
-          <b>WhatsApp</b>
-          <a href="https://tintim.link/whatsapp/28d10abf-f2eb-492a-a269-e93fea85da71/7cfc80e4-c8d8-4b86-af35-7f62557ce5de" target="_blank" rel="noopener" data-cta="contato">(69) 98119-2179</a>
-        </li>
-        <li>
-          <b>E-mail</b>
-          <a href="mailto:drapatricialfonseca@gmail.com">drapatricialfonseca@gmail.com</a>
-        </li>
-        <li>
-          <b>Instagram</b>
-          <a href="https://www.instagram.com/drapatricia.fonseca/" target="_blank" rel="noopener">@drapatricia.fonseca</a>
-        </li>
-      </ul>
-    </div>
-    <div class="mapa rv">
-      <iframe title="Mapa da localização da clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Av.%20Jos%C3%A9%20Vieira%20Ca%C3%BAla%2C%204032%2C%20Agenor%20de%20Carvalho%2C%20Porto%20Velho%20-%20RO&output=embed"></iframe>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RODAPÉ ============ -->
+<!-- ============ 9. RODAPÉ ============ -->
 <footer class="ft">
   <div class="wrap">
     <div class="ft__top">
-      <a href="#topo" class="marca">Dra. Patrícia Fonseca<small>Psiquiatria · Medicina Integrativa</small></a>
+      <a href="#topo" class="marca">Dra. Patrícia Fonseca<small>Médica · CRM-RO 7194</small></a>
       <nav class="ft__links">
         <a href="#sobre">A médica</a>
-        <a href="#especialidades">Especialidades</a>
-        <a href="#contato">Contato</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="/politica-de-privacidade">Política de Privacidade</a>
         <a href="https://www.instagram.com/drapatricia.fonseca/" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>
     <div class="ft__bottom">
-      <div>Responsável técnica: Dra. Patrícia Fonseca — CRM-RO 7194.</div>
-      <div>As informações deste site têm caráter informativo e não substituem a consulta médica. Resultados variam conforme cada caso.</div>
-      <div>© 2026 Dra. Patrícia Fonseca. Todos os direitos reservados. · Porto Velho / RO</div>
+      <div class="ft__urgencia">Este canal não atende urgências. Em crise, ligue 188 (CVV) ou 192 (SAMU).</div>
+      <div>Dra. Patrícia Fonseca · Médica · CRM-RO 7194 · Pós-graduação em Psiquiatria e em Medicina Integrativa</div>
+      <div>Av. José Vieira Caúla, 4032 — Agenor de Carvalho, Porto Velho / RO</div>
+      <div>As informações deste site têm caráter informativo e não substituem a consulta médica.</div>
+      <div>© 2026 Dra. Patrícia Fonseca. Todos os direitos reservados.</div>
     </div>
   </div>
 </footer>
@@ -603,6 +598,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </a>
 
 <script>
+/* ---- Teste A/B de headline: ?h=b ou ?h=c (a variante vai junto no lead, coluna "pagina") ---- */
+(function(){
+  var H = {
+    b: 'Você resolve tudo na empresa. E quem <em>cuida de você</em>?',
+    c: 'O negócio cresceu. O seu <em>descanso</em> diminuiu?'
+  };
+  var m = location.search.match(/[?&]h=([bc])\b/);
+  window.LP_HEADLINE = m ? m[1] : 'a';
+  if (m) document.getElementById('headline').innerHTML = H[m[1]];
+})();
+
 /* ---- Header sólido ao rolar ---- */
 (function(){
   var h=document.getElementById('hdr');
@@ -625,7 +631,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   els.forEach(function(e){io.observe(e)});
 })();
 
-/* ---- Evento de clique no WhatsApp para o GTM ---- */
+/* ---- Clique no WhatsApp flutuante para o GTM (mesmo evento de antes) ---- */
 (function(){
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){
@@ -634,8 +640,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   });
 })();
-
 </script>
+<script src="/assets/lead-form.js" defer></script>
 
 </body>
 </html>
