@@ -19,8 +19,6 @@
     formId: "lead_avaliacao_empresarios",
     // ID de métricas do GA4 (tag "GA4 - Pixel" do GTM-PL8PRZ6K).
     ga4: "G-9HP7CJ4DWY",
-    // Conversão do Google Ads (a mesma da tag "GADs - Lead" do GTM).
-    adsConversion: "AW-18153721269/OyoUCKv3gOkcELWbr9BD",
     // true = não grava na planilha. Ative com ?leadtest=1 na URL.
     dryRun: /[?&]leadtest=1\b/.test(location.search),
   };
@@ -458,18 +456,9 @@
       } catch (err) {}
     }
 
-    // Google Ads e GA4 pela tag do Google que o GTM já carrega (comandos gtag no dataLayer).
-    // O GTM está só com acesso de leitura, e as tags "GADs - Lead"/"Meta - Lead" de lá disparam
-    // no clique do Tintim, que o pop-up intercepta: por isso não duplicam.
-    // ATENÇÃO: se criar no GTM tags para o generate_lead, apague este bloco, senão conta em dobro.
-    // Sem duplicar: só lead novo (mesmo telefone em 24 h não entra) e transaction_id = lead_id.
-    if (!lead.repeat) {
-      var gtag = function () { window.dataLayer.push(arguments); };
-      try {
-        gtag("event", "conversion", { send_to: CONFIG.adsConversion, value: score, currency: "BRL", transaction_id: lead.id });
-        gtag("event", "generate_lead", { send_to: CONFIG.ga4, value: score, currency: "BRL", lead_tier: tier.code, lead_id: lead.id, form_id: CONFIG.formId });
-      } catch (err) {}
-    }
+    // Google Ads e GA4 saem pelo GTM (GTM-PL8PRZ6K, versão de 30/11/2026): tags
+    // "GADs - Lead formulário (generate_lead)" e "GA4 - Evento generate_lead", no acionador
+    // "Evento - generate_lead (sem repetido)" (lead_repeat = false). Não mande daqui também.
 
     state.destination = destination;
     box.querySelector("[data-lf-nome]").textContent = nome.split(" ")[0];
