@@ -451,7 +451,10 @@
     // Apps Script, para o Meta juntar navegador + servidor. Só valor e moeda, nada do formulário.
     if (!lead.repeat && typeof window.fbq === "function") {
       try {
+        // O Meta bloqueia o "Lead" neste pixel (categoria saúde). SolicitacaoAvaliacao é o
+        // evento personalizado de todo lead, usado nas conversões personalizadas.
         window.fbq("track", "Lead", { value: score, currency: "BRL" }, { eventID: lead.id });
+        window.fbq("trackCustom", "SolicitacaoAvaliacao", { value: score, currency: "BRL" }, { eventID: lead.id + "-sol" });
         if (tier.code === "A") window.fbq("trackCustom", "LeadQuente", { value: score, currency: "BRL" }, { eventID: lead.id + "-quente" });
       } catch (err) {}
     }

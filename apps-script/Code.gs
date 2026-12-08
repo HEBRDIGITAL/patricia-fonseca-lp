@@ -51,11 +51,14 @@ const META = {
   // Lead para todo envio. LeadQuente só para a faixa A (score 85+).
   // Mesmo event_id do navegador (assets/lead-form.js): o Meta junta os dois.
   eventName: "Lead",
+  // O Meta passou a bloquear o "Lead" neste pixel (restrictedEventNames, 12/2026): o envio
+  // volta 200, mas não é registrado. SolicitacaoAvaliacao vale para todo lead.
+  allEvent: "SolicitacaoAvaliacao",
   hotEvent: "LeadQuente",
   hotTier: "A",
   currency: "BRL",
   // Só manda ao Meta quem veio do Meta. Troque por /.*/ para mandar todos.
-  metaSource: /^(facebook|facebook_instagram|fb|ig|instagram|meta)$/i,
+  metaSource: /^(facebook|facebook_instagram|fb|ig|instagram|meta|meta_ads)$/i,
 };
 
 function doPost(e) {
@@ -139,7 +142,10 @@ function buildMetaEvents_(data) {
     custom_data: { value: Number(data.lead_score) || 0, currency: META.currency },
   };
   const id = String(data.lead_id || "");
-  const events = [Object.assign({ event_name: META.eventName, event_id: id }, base)];
+  const events = [
+    Object.assign({ event_name: META.eventName, event_id: id }, base),
+    Object.assign({ event_name: META.allEvent, event_id: id + "-sol" }, base),
+  ];
   if (String(data.faixa || "").charAt(0) === META.hotTier) {
     events.push(Object.assign({ event_name: META.hotEvent, event_id: id + "-quente" }, base));
   }
