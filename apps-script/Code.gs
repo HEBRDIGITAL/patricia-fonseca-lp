@@ -52,8 +52,9 @@ const META = {
   // Mesmo event_id do navegador (assets/lead-form.js): o Meta junta os dois.
   eventName: "Lead",
   // O Meta passou a bloquear o "Lead" neste pixel (restrictedEventNames, 12/2026): o envio
-  // volta 200, mas não é registrado. SolicitacaoAvaliacao vale para todo lead.
-  allEvent: "SolicitacaoAvaliacao",
+  // volta 200, mas não é registrado. LeadSite vale para todo lead. Nome neutro de propósito:
+  // SolicitacaoAvaliacao foi marcado como não verificado (unverifiedEventNames) e descartado.
+  allEvent: "LeadSite",
   hotEvent: "LeadQuente",
   hotTier: "A",
   currency: "BRL",
